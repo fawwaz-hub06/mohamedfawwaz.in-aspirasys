@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AspiraSys</title>
+    <meta name="description" content="Empowering IT Aspirants. Transforming Lives. AI-enhanced skills, real-world projects, and career-launching internships.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="Title logo.png">
+
+    <style>
+        :root {
+            --primary-color: #2563eb; /* Blue-600 match */
+            --secondary-color: #475569; /* Slate-600 */
+            --light-bg: #f8fafc; /* Slate-50 */
+            --dark-bg: #0f172a; /* Slate-900 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* Custom Colors replacing Bootstrap defaults where needed */
+        .text-primary-custom { color: var(--primary-color) !important; }
+        .bg-primary-custom { background-color: var(--primary-color) !important; }
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-outline-custom {
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-custom:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        .navbar {
+            transition: all 0.4s ease;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            margin: 0 10px;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 120px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-blob-1 {
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: #d8b4fe;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-blob-2 {
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            background: #93c5fd;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float-delayed 8s ease-in-out infinite 1s;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cards */
+        .program-card {
+            border: 1px solid #f1f5f9;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: 100%;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #bfdbfe;
+        }
+        .icon-box {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            background-color: #f8fafc;
+            transition: all 0.3s;
+        }
+        .program-card:hover .icon-box {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .program-card:hover h3 {
+            color: var(--primary-color);
+        }
+
+        /* Stats */
+        .stats-container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f1f5f9;
+        }
+
+        /* Ecosystem Dark Section */
+        .ecosystem-section {
+            background-color: var(--dark-bg);
+            color: white;
+            position: relative;
+        }
+        .card-dark {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .card-dark:hover {
+            background-color: #334155;
+            transform: translateY(-5px);
+        }
+
+        /* FAQ Accordion */
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: transparent;
+            box-shadow: none;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0,0,0,.125);
+        }
+        .accordion-button {
+            font-weight: 600;
+            color: #334155;
+            padding: 1.5rem 1rem;
+        }
+
+        /* Footer */
+        footer a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--primary-color);
+        }
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .social-icon:hover {
+            background: #dbeafe;
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* View Toggle */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .view-section.active-view {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Form Styling */
+        .form-control, .form-select {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            background-color: white;
+        }
+        
+        /* Text Gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #2563eb, #9333ea, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }
+        @keyframes gradient { 
+            to { background-position: 200% center; }
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= MAIN WEBSITE VIEW ================= -->
+    <div id="main-website-view" class="view-section active-view">
+        
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <img src="Logo.png" alt="AspiraSys Logo" class="logo-img">
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#ecosystem">Ecosystem</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#why-us">Why Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                            <button onclick="toggleView('join-form-view')" class="btn btn-primary-custom w-100">Join Now</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section text-center">
+            <div class="hero-blob-1"></div>
+            <div class="hero-blob-2"></div>
+            
+            <div class="container">
+                <div class="reveal">
+                    <span class="badge bg-light text-primary-custom px-3 py-2 rounded-pill mb-4 shadow-sm">🚀 Launching IT Careers Since 2021</span>
+                </div>
+                
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <h1 class="display-3 fw-bold mb-4 text-dark">
+                        Empowering IT Aspirants. <br>
+                        <span class="text-gradient">Transforming Lives.</span>
+                    </h1>
+                </div>
+                
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <p class="lead text-secondary mb-5 mx-auto" style="max-width: 700px;">
+                        Join our mission to equip IT aspirants with AI-enhanced skills, real-world projects, and career-launching internships.
+                    </p>
+                </div>
+                
+                <div class="reveal" style="transition-delay: 300ms;">
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mb-5">
+                        <button onclick="toggleView('join-form-view')" class="btn btn-primary-custom btn-lg">Explore Internships</button>
+                        <button class="btn btn-outline-custom btn-lg">View Intern Projects</button>
+                    </div>
+                </div>
+
+                <!-- Stats Strip -->
+                <div class="reveal" style="transition-delay: 400ms;">
+                    <div class="stats-container">
+                        <div class="row g-4" id="stats-container">
+                            <div class="col-6 col-md-3">
+                                <div class="text-primary-custom mb-2"><i data-lucide="briefcase" width="32" height="32"></i></div>
+                                <h2 class="fw-bold mb-0 counter" data-target="100" data-suffix="+">0</h2>
+                                <small class="text-uppercase fw-bold text-muted">Careers Launched</small>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-success mb-2"><i data-lucide="users" width="32" height="32"></i></div>
+                                <h2 class="fw-bold mb-0 counter" data-target="1000" data-suffix="+">0</h2>
+                                <small class="text-uppercase fw-bold text-muted">Current Interns</small>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-danger mb-2"><i data-lucide="map-pin" width="32" height="32"></i></div>
+                                <h2 class="fw-bold mb-0 counter" data-target="5" data-suffix="">0</h2>
+                                <small class="text-uppercase fw-bold text-muted">Active Centers</small>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-info mb-2"><i data-lucide="handshake" width="32" height="32"></i></div>
+                                <h2 class="fw-bold mb-0">Strategic</h2>
+                                <small class="text-uppercase fw-bold text-muted">Collaborations</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5 bg-white">
+            <div class="container py-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-md-6 reveal">
+                        <div class="icon-box bg-primary-subtle text-primary-custom rounded-4 p-3 mb-4">
+                            <i data-lucide="book-open" width="32" height="32"></i>
+                        </div>
+                        <h2 class="fw-bold mb-4">Who We Are</h2>
+                        <p class="text-secondary fs-5 mb-4">
+                            AspiraSys offers IT Internship Programs focused on <span class="fw-bold text-primary-custom">AI-enabled skill development</span>. As a Not-For-Profit Organization founded in October 2021, we are dedicated to giving back to the community by helping IT aspirants upskill and unlock earning opportunities.
+                        </p>
+                        <div class="border-start border-4 border-primary ps-4 bg-light py-3 pe-3 rounded-end">
+                            <h5 class="fw-bold">Our Motivation</h5>
+                            <p class="fst-italic text-muted mb-0">"Career success starts by building high-demand, job-ready skills — not just earning a degree. We bridge the gap between raw potential and real opportunity."</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 reveal">
+                        <div class="bg-light p-4 rounded-4 shadow-sm position-relative overflow-hidden">
+                            <h3 class="fw-bold text-center mb-4">Our 6-Step Career Journey</h3>
+                            <div class="d-flex flex-column gap-3">
+                                <!-- Steps -->
+                                <div class="bg-white p-3 rounded-3 shadow-sm d-flex align-items-center border">
+                                    <span class="badge bg-primary rounded-circle p-2 me-3" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">1</span>
+                                    <span class="fw-bold text-dark">Choose Skills</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-3 shadow-sm d-flex align-items-center border">
+                                    <span class="badge bg-primary rounded-circle p-2 me-3" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">2</span>
+                                    <span class="fw-bold text-dark">Learn Fundamentals</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-3 shadow-sm d-flex align-items-center border">
+                                    <span class="badge bg-primary rounded-circle p-2 me-3" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">3</span>
+                                    <span class="fw-bold text-dark">Master Advanced Concepts</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-3 shadow-sm d-flex align-items-center border">
+                                    <span class="badge bg-primary rounded-circle p-2 me-3" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">4</span>
+                                    <span class="fw-bold text-dark">Build Real Projects</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-3 shadow-sm d-flex align-items-center border">
+                                    <span class="badge bg-primary rounded-circle p-2 me-3" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">5</span>
+                                    <span class="fw-bold text-dark">Get First Job</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-3 shadow-sm d-flex align-items-center border">
+                                    <span class="badge bg-primary rounded-circle p-2 me-3" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">6</span>
+                                    <span class="fw-bold text-dark">Grow with Experience</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="py-5 bg-light">
+            <div class="container py-5">
+                <div class="text-center mb-5 reveal">
+                    <h2 class="fw-bold display-6">Internship Programs</h2>
+                    <p class="text-muted lead">Hands-on, project-based learning designed for the AI era.</p>
+                    <hr class="w-25 mx-auto text-primary opacity-100 border-3 rounded">
+                </div>
+
+                <!-- 1 Month Tracks -->
+                <div class="mb-5">
+                    <div class="d-flex align-items-center gap-3 mb-4 reveal">
+                        <span class="badge bg-primary-subtle text-primary-custom px-3 py-2">INTENSIVE</span>
+                        <h3 class="fw-bold m-0">1-Month Intensive Tracks</h3>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 0ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-primary"><i data-lucide="globe" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">AI-Powered Web Creation</h3>
+                                <p class="text-muted small">Build stunning websites, master AI tools, and launch your digital identity in just 30 days.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 100ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-warning"><i data-lucide="zap" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">Creative Tech Intern</h3>
+                                <p class="text-muted small">Master Canva, create pro visuals, and explore AI video/image/music generation hands-on.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 200ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-info"><i data-lucide="cpu" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">Agentic AI Specialist</h3>
+                                <p class="text-muted small">Learn how to automate workflows, build smart AI agents, and work with emerging agent frameworks.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 300ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-danger"><i data-lucide="video" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">AI-Driven YouTube Creator</h3>
+                                <p class="text-muted small">Script, design, and publish short-form content using AI avatars, editors, and growth strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Month Tracks -->
+                <div>
+                    <div class="d-flex align-items-center gap-3 mb-4 reveal">
+                        <span class="badge bg-info-subtle text-info px-3 py-2">DEEP DIVE</span>
+                        <h3 class="fw-bold m-0">4-Month Career Tracks</h3>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 0ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-primary"><i data-lucide="code" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">Full Stack Developer</h3>
+                                <p class="text-muted small">Master modern web stacks and build full-fledged apps using Copilot, Claude, and Cursor.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 100ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-success"><i data-lucide="bar-chart" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">Data Science & ML</h3>
+                                <p class="text-muted small">Go from Python beginner to ML project creator using real-world datasets and AI-assisted coding.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 200ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-warning"><i data-lucide="briefcase" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">Business Analyst</h3>
+                                <p class="text-muted small">Learn analysis, automation, and research tools to become a well-rounded business thinker.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 reveal" style="transition-delay: 300ms;">
+                            <div class="program-card">
+                                <div class="icon-box text-danger"><i data-lucide="award" width="40" height="40"></i></div>
+                                <h3 class="h5 fw-bold mb-3">Digital Marketing</h3>
+                                <p class="text-muted small">Create full-funnel campaigns, automate tasks, and launch a job-ready portfolio using AI tools.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosystem Section -->
+        <section id="ecosystem" class="ecosystem-section py-5">
+            <div class="container py-5 text-center">
+                <div class="reveal mb-5">
+                    <h2 class="fw-bold">Explore Our Ecosystem</h2>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4 reveal" style="transition-delay: 0ms;">
+                        <div class="card card-dark h-100 p-4 text-center">
+                            <div class="card-body d-flex flex-column align-items-center">
+                                <div class="text-info mb-4"><i data-lucide="code" width="48" height="48"></i></div>
+                                <h4 class="fw-bold mb-3">Intern Projects</h4>
+                                <p class="text-secondary mb-4 flex-grow-1">Showcase of real-world solutions built during internships.</p>
+                                <button class="btn btn-outline-info btn-sm rounded-pill px-4 fw-bold">View Projects <i data-lucide="arrow-right" width="16" height="16" class="ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal" style="transition-delay: 150ms;">
+                        <div class="card card-dark h-100 p-4 text-center">
+                            <div class="card-body d-flex flex-column align-items-center">
+                                <div class="text-danger mb-4"><i data-lucide="youtube" width="48" height="48"></i></div>
+                                <h4 class="fw-bold mb-3">Videos & Tutorials</h4>
+                                <p class="text-secondary mb-4 flex-grow-1">YouTube library of training moments and success stories.</p>
+                                <button class="btn btn-outline-danger btn-sm rounded-pill px-4 fw-bold">Watch Now <i data-lucide="arrow-right" width="16" height="16" class="ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal" style="transition-delay: 300ms;">
+                        <div class="card card-dark h-100 p-4 text-center">
+                            <div class="card-body d-flex flex-column align-items-center">
+                                <div class="text-success mb-4"><i data-lucide="briefcase" width="48" height="48"></i></div>
+                                <h4 class="fw-bold mb-3">Hire From Us</h4>
+                                <p class="text-secondary mb-4 flex-grow-1">Recruit trained and experienced entry-level developers.</p>
+                                <button class="btn btn-outline-success btn-sm rounded-pill px-4 fw-bold">Partner With Us <i data-lucide="arrow-right" width="16" height="16" class="ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-5 bg-light">
+            <div class="container py-5">
+                <div class="text-center mb-5 reveal">
+                    <h2 class="fw-bold">Frequently Asked Questions</h2>
+                </div>
+                <div class="row justify-content-center reveal">
+                    <div class="col-lg-8">
+                        <div class="accordion" id="faqAccordion">
+                            <!-- Item 1 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        What is the AspiraSys approach to career success?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Master one RIGHT skill. Build projects. Get hired. Grow. Our internships are focused on building job-ready IT professionals with hands-on mentoring.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Why is real-world experience important?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Without real project work, skills fade. Many aspirants delay or lose their career momentum due to lack of experience. We bridge that gap.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Item 3 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Are the programs really free?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        We operate as a Not-For-Profit. Please contact our admissions team for specific details regarding registration fees or scholarship opportunities for our various tracks.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Item 4 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Do I need prior coding experience?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Not necessarily. We have tracks suited for beginners (like Creative Tech) and advanced tracks for those looking to deepen their dev skills.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Item 5 -->
+                            <div class="accordion-item border-0 mb-3 shadow-sm rounded overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        What happens if someone skips steps?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Impatience and distraction can prevent interns from reaching job-readiness. The journey requires discipline, consistency, and focused learning.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white pt-5 pb-4 border-top">
+            <div class="container">
+                <div class="row g-4 mb-5">
+                    <div class="col-md-5">
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                             <img src="Logo.png" alt="AspiraSys Logo" class="logo-img">
+                        </div>
+                        <p class="text-muted mb-4" style="max-width: 300px;">
+                            Empowering IT aspirants with AI-enhanced skills and real-world projects. Not-For-Profit Organization est. 2021.
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="social-icon"><i data-lucide="linkedin" width="18" height="18"></i></a>
+                            <a href="#" class="social-icon"><i data-lucide="youtube" width="18" height="18"></i></a>
+                            <a href="#" class="social-icon"><i data-lucide="mail" width="18" height="18"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <h5 class="fw-bold mb-4">Programs</h5>
+                        <ul class="list-unstyled d-flex flex-column gap-2">
+                            <li><a href="#">Full Stack Dev</a></li>
+                            <li><a href="#">Data Science & ML</a></li>
+                            <li><a href="#">Agentic AI Specialist</a></li>
+                            <li><a href="#">Creative Tech</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <h5 class="fw-bold mb-4">Quick Links</h5>
+                        <ul class="list-unstyled d-flex flex-column gap-2">
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Intern Projects</a></li>
+                            <li><a href="#">Hire Interns</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-top pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+                    <p class="text-muted small mb-2 mb-md-0">&copy; 2025 AspiraSys. All rights reserved.</p>
+                    <p class="text-muted small fst-italic">"Searching for a job without skill is like starting a car without a key."</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= JOIN FORM VIEW ================= -->
+    <div id="join-form-view" class="view-section bg-light min-vh-100">
+        <nav class="navbar navbar-light bg-white shadow-sm py-3">
+            <div class="container">
+                <a class="navbar-brand cursor-pointer" onclick="toggleView('main-website-view')">
+                     <img src="Logo.png" alt="AspiraSys Logo" class="logo-img" style="height: 40px;">
+                </a>
+                <button onclick="toggleView('main-website-view')" class="btn btn-link text-decoration-none text-secondary fw-bold d-flex align-items-center">
+                    <i data-lucide="arrow-left" class="me-2"></i> Back to Home
+                </button>
+            </div>
+        </nav>
+
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">Join Our Internship Program</h2>
+                        <p class="text-secondary">Start your journey towards a successful IT career with AspiraSys.</p>
+                    </div>
+
+                    <form id="application-form" onsubmit="handleFormSubmit(event)" class="bg-white p-5 rounded-4 shadow-sm border">
+                        
+                        <!-- Section 1: Personal Information -->
+                        <h4 class="text-primary-custom mb-4 d-flex align-items-center"><i data-lucide="user" class="me-2"></i> Personal Information</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Name *</label>
+                                <input type="text" id="fullName" required class="form-control" placeholder="John Doe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Valid Mail ID *</label>
+                                <input type="email" id="email" required class="form-control" placeholder="john@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Contact Number *</label>
+                                <input type="tel" id="phone" required class="form-control" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Date of Birth *</label>
+                                <input type="date" id="dob" required class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Father Name *</label>
+                                <input type="text" id="fatherName" required class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Father Mobile Number *</label>
+                                <input type="tel" id="fatherPhone" required class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-secondary">Permanent Address *</label>
+                                <textarea id="address" required rows="2" class="form-control" placeholder="Street, City, State, Zip Code"></textarea>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Section 2: Education & Skills -->
+                        <h4 class="text-primary-custom mb-4 d-flex align-items-center"><i data-lucide="graduation-cap" class="me-2"></i> Education & Details</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Qualification *</label>
+                                <input type="text" id="qualification" required class="form-control" placeholder="e.g. B.Tech / MCA">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Passed out Year (Date) *</label>
+                                <input type="date" id="passoutDate" required class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Interested Technology *</label>
+                                <select id="track" required class="form-select">
+                                    <option value="">Select Technology</option>
+                                    <option value="AI-Powered Web Creation">AI-Powered Web Creation</option>
+                                    <option value="Creative Tech (Canva/AI)">Creative Tech (Canva/AI)</option>
+                                    <option value="Agentic AI Specialist">Agentic AI Specialist</option>
+                                    <option value="AI-Driven YouTube Creator">AI-Driven YouTube Creator</option>
+                                    <option value="Full Stack Developer">Full Stack Developer</option>
+                                    <option value="Data Science & ML">Data Science & ML</option>
+                                    <option value="Business Analyst">Business Analyst</option>
+                                    <option value="Digital Marketing">Digital Marketing</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">Date Joining Aspira System *</label>
+                                <input type="date" id="joiningDate" required class="form-control">
+                            </div>
+                            
+                            <!-- Radio Groups -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary d-block">Preferred Guidance Mode *</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="guidanceMode" id="modeOnSite" value="On Site" checked>
+                                    <label class="form-check-label" for="modeOnSite">On Site</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="guidanceMode" id="modeRemote" value="Remote">
+                                    <label class="form-check-label" for="modeRemote">Remote</label>
+                                </div>
+                            </div>
+                             <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary d-block">Do you have Laptop / PC? *</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="hasLaptop" id="laptopYes" value="Yes" checked>
+                                    <label class="form-check-label" for="laptopYes">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="hasLaptop" id="laptopNo" value="No">
+                                    <label class="form-check-label" for="laptopNo">No</label>
+                                </div>
+                            </div>
+                             <div class="col-md-12">
+                                <label class="form-label fw-bold small text-secondary d-block">Are you Working? *</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="isWorking" id="workingYes" value="Yes">
+                                    <label class="form-check-label" for="workingYes">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="isWorking" id="workingNo" value="No" checked>
+                                    <label class="form-check-label" for="workingNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Section 3: Personal Assessment -->
+                        <h4 class="text-primary-custom mb-4 d-flex align-items-center"><i data-lucide="target" class="me-2"></i> Self Assessment</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-secondary">What is your Ambition? *</label>
+                                <textarea id="ambition" required rows="2" class="form-control"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">What is your Strength? *</label>
+                                <textarea id="strength" required rows="2" class="form-control"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">What is your Weakness? *</label>
+                                <textarea id="weakness" required rows="2" class="form-control"></textarea>
+                            </div>
+                             <div class="col-12 mt-4">
+                                <label class="form-label fw-bold small text-secondary">Submit your resume *</label>
+                                <input type="file" id="resume" required class="form-control" accept=".pdf">
+                                <div class="form-text text-muted">Upload 1 supported file: PDF. Max 10 MB.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-5">
+                            <button type="submit" class="btn btn-primary-custom btn-lg px-5 d-flex align-items-center justify-content-center">
+                                Submit Application <i data-lucide="send" class="ms-2"></i>
+                            </button>
+                        </div>
+                        <p class="text-center text-muted small mt-3">
+                            Clicking submit will open <strong>WhatsApp</strong> and your <strong>Email App</strong>.<br>
+                            <span class="text-danger">* Please manually attach your resume in the email draft.</span>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Navbar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- View Toggle Logic ---
+        function toggleView(viewId) {
+            const mainView = document.getElementById('main-website-view');
+            const joinView = document.getElementById('join-form-view');
+            
+            // Simple fade out logic
+            if(viewId === 'join-form-view') {
+                mainView.style.opacity = 0;
+                setTimeout(() => {
+                    mainView.classList.remove('active-view');
+                    joinView.classList.add('active-view');
+                    setTimeout(() => { joinView.style.opacity = 1; }, 50);
+                    window.scrollTo(0,0);
+                }, 400);
+            } else {
+                joinView.style.opacity = 0;
+                setTimeout(() => {
+                    joinView.classList.remove('active-view');
+                    mainView.classList.add('active-view');
+                    setTimeout(() => { mainView.style.opacity = 1; }, 50);
+                    window.scrollTo(0,0);
+                }, 400);
+            }
+            
+            // Re-init icons if needed
+            setTimeout(() => lucide.createIcons(), 500);
+        }
+
+        // --- Scroll Reveal Animation ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "-50px" });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // --- Count Up Animation ---
+        const counters = document.querySelectorAll('.counter');
+        const statsContainer = document.getElementById('stats-container');
+        let hasCounted = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !hasCounted) {
+                hasCounted = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const suffix = counter.getAttribute('data-suffix');
+                    const duration = 2000; 
+                    const increment = target / (duration / 16); 
+
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current) + suffix;
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target + suffix;
+                        }
+                    };
+                    updateCounter();
+                });
+            }
+        });
+        if(statsContainer) statsObserver.observe(statsContainer);
+
+        // --- Form Handler ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // 1. Gather all field values
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const dob = document.getElementById('dob').value;
+            const fatherName = document.getElementById('fatherName').value;
+            const fatherPhone = document.getElementById('fatherPhone').value;
+            const address = document.getElementById('address').value;
+            
+            const qualification = document.getElementById('qualification').value;
+            const passoutDate = document.getElementById('passoutDate').value;
+            const track = document.getElementById('track').value;
+            const joiningDate = document.getElementById('joiningDate').value;
+            
+            // Radio buttons logic
+            const guidanceMode = document.querySelector('input[name="guidanceMode"]:checked').value;
+            const laptop = document.querySelector('input[name="hasLaptop"]:checked').value;
+            const isWorking = document.querySelector('input[name="isWorking"]:checked').value;
+            
+            const ambition = document.getElementById('ambition').value;
+            const strength = document.getElementById('strength').value;
+            const weakness = document.getElementById('weakness').value;
+
+            // 2. Prepare Email Content
+            const emailTarget = "mfxfawwaz@gmail.com";
+            const emailSubject = `AspiraSys Internship Application: ${name}`;
+            
+            // Formatting the body text for readability
+            const emailBody = 
+`Dear Admissions Team,
+
+I am submitting my application for the AspiraSys Internship Program.
+
+=== PERSONAL INFORMATION ===
+Name: ${name}
+Email: ${email}
+Contact: ${phone}
+DOB: ${dob}
+Father's Name: ${fatherName}
+Father's Contact: ${fatherPhone}
+Permanent Address: 
+${address}
+
+=== EDUCATION & PREFERENCES ===
+Qualification: ${qualification}
+Passed Out Year: ${passoutDate}
+Interested Technology: ${track}
+Preferred Mode: ${guidanceMode}
+Joining Date: ${joiningDate}
+Has Laptop/PC: ${laptop}
+Currently Working: ${isWorking}
+
+=== SELF ASSESSMENT ===
+Ambition: ${ambition}
+Strength: ${strength}
+Weakness: ${weakness}
+
+[IMPORTANT: I have attached my resume PDF to this email manually]
+
+Regards,
+${name}`;
+            
+            // 3. Prepare WhatsApp Content (Simplified with Markdown)
+            const whatsappNumber = "919840270006";
+            const whatsappMessage = 
+`*AspiraSys Internship Application*
+
+*Name:* ${name}
+*Email:* ${email}
+*Phone:* ${phone}
+*Technology:* ${track}
+*Joining:* ${joiningDate}
+*Mode:* ${guidanceMode}
+*Qual:* ${qualification}
+*Passout:* ${passoutDate}
+*Laptop:* ${laptop}
+
+*Ambition:* ${ambition}`;
+
+            // 4. Execute Actions
+            // Alert the user about the resume attachment
+            alert("Please remember to attach your Resume PDF manually in the email draft that opens next.");
+
+            // Open WhatsApp
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+            
+            // Trigger Email Client after slight delay
+            setTimeout(() => {
+                window.location.href = `mailto:${emailTarget}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
